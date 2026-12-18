@@ -1,6 +1,22 @@
 # SuperJar Connector
 
-An authenticated web terminal for resuming tmux sessions on a Linux host. The Rust gateway handles browser access; a separate worker attaches to the terminal.
+SuperJar Connector is the bridge between **ChatGPT Dots** (personal AI assistants from OpenAI) and **SuperJar devices** that run edge AI agents. It gives an authorized Dot a browser terminal on a device so it can work with projects, tools, and agents where they already run.
+
+## Why it exists
+
+- **Work on the device, not a copy.** A Dot can inspect a project, run builds and tests, or check a local agent from the device's own Linux environment.
+- **Keep long jobs running.** A build, test, or agent process running inside tmux can keep going after the browser disconnects. Reopen the terminal and attach to the same session when you need it again.
+- **Keep device access under your control.** Enroll Dot separately from the owner. The Dot profile runs under a restricted Linux account, and the owner can revoke access.
+
+**ChatGPT Dot → SuperJar Connector → SuperJar device → local projects and edge AI agents**
+
+## Getting connected
+
+1. [Deploy the connector](docs/DEPLOYMENT.md) on an authorized Linux device and put it behind an authenticated HTTPS route.
+2. Enroll the owner and Dot separately. Give Dot's Linux account access only to the workspace and tools it needs. Keep enrollment credentials out of chat and source control.
+3. Open the connector in the authorized browser, start or attach to a session, and run `hostname` to confirm you're on the intended device. Use **Detach** to leave a running job in place.
+
+**Current scope:** The connector provides browser-based terminal access to a configured device. A Dot interacts with edge agents through tools available in that terminal. This isn't a native ChatGPT connector, automatic device discovery, or a fleet-wide agent API. Terminal input and output can travel to the browser; keeping workloads on the device doesn't make every interaction offline.
 
 ## How it fits together
 
