@@ -18,6 +18,14 @@ SuperJar Connector is the bridge between **ChatGPT Dots** (personal AI assistant
 
 **Current scope:** The connector provides browser-based terminal access to a configured device. A Dot interacts with edge agents through tools available in that terminal. This isn't a native ChatGPT connector, automatic device discovery, or a fleet-wide agent API. Terminal input and output can travel to the browser; keeping workloads on the device doesn't make every interaction offline.
 
+## Vision: many edge agents, one shared project
+
+**Today:** `superjar01` is the one connected device. A ChatGPT Dot can open an authorized browser terminal and work with tools and edge AI agents on that device.
+
+**Future:** Connect many SuperJar devices, each running its own edge AI agents, so they can split up large projects and share results. For example, one device could prepare data, another could run inference, and a third could verify the output. A ChatGPT Dot could help coordinate that work while the agents run on the devices.
+
+Fleet enrollment, cross-device task coordination, and result sharing are roadmap goals, not features of the current release.
+
 ## How it fits together
 
 ```mermaid
