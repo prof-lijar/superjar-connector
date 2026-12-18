@@ -1,0 +1,28 @@
+[Unit]
+Description=SuperJar Terminal web service
+After=network.target superjar-terminal-worker.service
+Wants=superjar-terminal-worker.service
+
+[Service]
+Type=simple
+User=superjar-terminal
+Group=superjar-terminal
+SupplementaryGroups=superjar-terminal-ipc superjar-terminal-owner-ipc
+ExecStart=/opt/superjar-terminal/current/terminal-server --config /etc/superjar-terminal/config.toml serve
+Restart=on-failure
+RestartSec=2s
+StateDirectory=superjar-terminal
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

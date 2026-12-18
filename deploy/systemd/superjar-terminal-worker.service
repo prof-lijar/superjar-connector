@@ -1,0 +1,27 @@
+[Unit]
+Description=SuperJar Terminal isolated tmux worker
+After=local-fs.target
+
+[Service]
+Type=simple
+User=superjar-dot
+Group=superjar-terminal-ipc
+EnvironmentFile=/etc/superjar-terminal/worker.env
+RuntimeDirectory=superjar-terminal-worker
+RuntimeDirectoryMode=0750
+ExecStartPre=/usr/bin/mkdir -p -m 0700 /run/superjar-terminal-worker/private
+ExecStart=/opt/superjar-terminal/current/terminal-worker --socket /run/superjar-terminal-worker/worker.sock --tmux-socket /run/superjar-terminal-worker/private/tmux.sock --workspace ${WORKSPACE} --shell /bin/bash --server-uid ${SERVER_UID}
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LimitNOFILE=1024
+TasksMax=512
+
+[Install]
+WantedBy=multi-user.target

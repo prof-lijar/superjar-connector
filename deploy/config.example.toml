@@ -1,0 +1,16 @@
+listen = "127.0.0.1:8080"
+origin = "https://connector.example.com"
+device = "example-host"
+database = "/var/lib/superjar-terminal/terminal.sqlite"
+worker_socket = "/run/superjar-terminal-worker/worker.sock"
+worker_uid = 1001 # Replace with id -u superjar-dot
+max_sessions = 4
+max_connections = 2
+audit_days = 30
+local_development = false
+
+# Optional: explicitly bind the privileged owner profile with deploy/enable-owner.sh.
+# [owner_profile]
+# principal_id = "00000000-0000-0000-0000-000000000000"
+# worker_socket = "/run/superjar-terminal-owner-worker/worker.sock"
+# worker_uid = 1000

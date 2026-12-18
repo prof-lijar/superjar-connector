@@ -1,0 +1,9 @@
+/target/
+/web/node_modules/
+/web/dist/
+/release/
+/.local/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/
